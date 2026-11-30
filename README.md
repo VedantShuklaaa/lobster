@@ -327,6 +327,22 @@ zcat data/01302019.NASDAQ_ITCH50.gz | cargo run --release -p bench --bin itch_co
 
 Throughput is gzip-bound (about 106 MB/s through `zcat`), not parser-bound.
 
+### Pass 2: single-symbol replay
+
+Streams one symbol's order flow through the engine. Parsing and translation to
+`Command`s happen first and are untimed, so the replay numbers measure the engine
+alone.
+
+```
+zcat data/01302019.NASDAQ_ITCH50.gz | cargo run --release -p bench --bin itch_replay -- AAPL 5
+```
+
+Mapping: A/F become `Add`, D becomes `Cancel`, E/C/X reduce the remaining quantity
+(`Modify`, or `Cancel` when it reaches zero), U becomes `Cancel` plus `Add`. Prices
+are floored to one-cent ticks (`price / 100`) and orders at or above 2^18 ticks are
+dropped. Fills and rejects must be 0 and the engine's final live order count and total
+quantity must match the translator's bookkeeping.
+
 ## Live demo
 
 An exchange-style terminal at `projects.vedantshukla.in/lobster/live`: a real engine behind a WebSocket, a simulator keeping the book moving, and visitors trading against it.
