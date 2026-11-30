@@ -44,8 +44,8 @@ jobs:
       - name: Stage release
         run: |
           mkdir stage
-            for b in stress dispatch latency replay pipeline pipeline_latency lobster-server itch_count itch_replay; do
-            cp "target/release/$b" stage/
+          for b in stress dispatch latency replay pipeline pipeline_latency lobster-server itch_count itch_replay itch_replay_all; do
+          cp "target/release/$b" stage/
           done
           cp deploy/run-bench.sh deploy/setup-ec2.sh deploy/harden-ec2.sh \
              deploy/lobster-server.service deploy/Caddyfile stage/
