@@ -310,6 +310,23 @@ zcat data/01302019.NASDAQ_ITCH50.gz | cargo run --release -p bench --bin itch_co
 
 `len mismatches` must be 0. Data files live in `data/` and are not committed.
 
+### Pass 1 result (01302019.NASDAQ\_ITCH50.gz, t3.small)
+
+368,366,634 messages, 11.25 GB, 0 length mismatches.
+
+| Type | Message | Count |
+|---|---|---|
+| A | Add order | 162,970,455 |
+| F | Add order (MPID) | 1,725,898 |
+| D | Order delete | 158,273,361 |
+| U | Order replace | 27,222,746 |
+| E | Order executed | 8,096,995 |
+| C | Order executed (price) | 158,886 |
+| X | Order cancel | 4,669,874 |
+| P | Trade (non-cross) | 1,326,184 |
+
+Throughput is gzip-bound (about 106 MB/s through `zcat`), not parser-bound.
+
 ## Live demo
 
 An exchange-style terminal at `projects.vedantshukla.in/lobster/live`: a real engine behind a WebSocket, a simulator keeping the book moving, and visitors trading against it.
