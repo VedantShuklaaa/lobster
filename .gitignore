@@ -18,3 +18,7 @@ flamegraph.svg
 /data/
 *.csv
 profile.json*
+
+.env
+
+data/

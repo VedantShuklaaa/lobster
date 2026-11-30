@@ -292,6 +292,21 @@ Narrow is 77% ghost cancels. The tag array was meant to make that miss path chea
 * `apply_into` dispatch: mostly branch mispredicts on the i.i.d. command mix, about 2.5 ns per command
 * Zero-filling the ladders and bitmaps when a fresh book is created (about 1 MB)
 
+## NASDAQ ITCH 5.0 trial
+
+Real exchange data to validate the engine beyond synthetic workloads. The NASDAQ
+sample files (e.g. `01302019.NASDAQ_ITCH50.gz`) are framed with a 2-byte
+big-endian length before each message.
+
+Pass 1 counts messages by type and checks every frame length against the spec,
+which validates the framing before any book logic is involved:
+
+```
+zcat data/01302019.NASDAQ_ITCH50.gz | cargo run --release -p bench --bin itch_count
+```
+
+`len mismatches` must be 0. Data files live in `data/` and are not committed.
+
 ## Live demo
 
 An exchange-style terminal at `projects.vedantshukla.in/lobster/live`: a real engine behind a WebSocket, a simulator keeping the book moving, and visitors trading against it.
