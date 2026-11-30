@@ -12,7 +12,7 @@ want=${2:?sha256}
 sha=${3:?commit sha}
 root=${LOBSTER_ROOT:-/opt/lobster}
 health=${HEALTH_URL:-http://127.0.0.1:8080/health}
-bins="stress dispatch latency replay pipeline pipeline_latency lobster-server"
+bins="stress dispatch latency replay pipeline pipeline_latency lobster-server itch_count"
 
 die() { echo "deploy failed: $*" >&2; exit 1; }
 [[ $sha =~ ^[0-9a-f]{40}$ ]] || die "bad commit sha"
