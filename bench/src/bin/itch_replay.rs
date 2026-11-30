@@ -47,7 +47,7 @@ struct State {
 
 impl State {
     fn add(&mut self, id: u64, side: Side, raw: u32, qty: u32) {
-        if raw % TICK != 0 {
+		if !raw.is_multiple_of(TICK) {
             self.off_tick += 1; // sub-cent price, floored to its tick
         }
         let tick = raw / TICK;
