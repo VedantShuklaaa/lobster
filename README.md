@@ -145,6 +145,9 @@ cargo run --release -p bench --bin pipeline -- narrow 3                    # thr
 cargo run --release -p bench --bin pipeline_latency -- narrow --repeat 5   # paced latency; add --pin A,B on Linux
 ```
 
+`itch_count` is shipped with each release, so on the instance it runs from
+`/opt/lobster/current/itch_count`.
+
 ### Environments
 
 Every number in this README so far was measured on one machine:
