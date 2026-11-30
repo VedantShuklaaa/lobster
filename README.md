@@ -384,6 +384,26 @@ and the output says whether the day was truncated. Fills and rejects must be 0, 
 book must match the translator's side table at each 1M-command checkpoint and at the
 end, and cancelling everything must leave all books empty.
 
+### Pass 3 result (full day, r6i.xlarge, pinned to one core)
+
+| | Top 64 symbols | Top 500 symbols |
+|---|---|---|
+| Commands | 69.3 M | 216.7 M |
+| Share of order-flow messages | 17.9% | 56.1% |
+| Peak live orders | 280,638 | 529,375 |
+| Throughput (5 runs, median) | 15.2 M cmds/s (66 ns) | 10.8 M cmds/s (92 ns) |
+| add latency p50 / p99 / p99.9 | 95 / 438 / 551 ns | 245 / 642 / 839 ns |
+| cancel latency p50 / p99 / p99.9 | 69 / 444 / 665 ns | 147 / 715 / 1002 ns |
+| modify latency p50 / p99 / p99.9 | 30 / 332 / 614 ns | 50 / 540 / 795 ns |
+
+0 fills and 0 rejects on both. Every book matched the translator's side table at
+1M-command checkpoints (69 and 216 of them), and cancelling everything drained all
+books to 0. Going from 64 to 500 books costs about 1.4x per command because the
+working set no longer fits in cache. ITCH orders never cross, so this exercises add,
+cancel and modify, not matching. Parsing is excluded from timing, prices are floored
+to one-cent ticks, and about 0.1% of adds fell outside their symbol's 2^15-tick
+window and were dropped.
+
 ## Live demo
 
 An exchange-style terminal at `projects.vedantshukla.in/lobster/live`: a real engine behind a WebSocket, a simulator keeping the book moving, and visitors trading against it.
