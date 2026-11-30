@@ -349,6 +349,22 @@ match, since the book is empty at the end of the file. Throughput is reported af
 a discarded warmup run, with every run listed, and latencies are measured on a book
 whose memory is already faulted in.
 
+### Pass 2 result (AAPL, 01302019, t3.small, pinned to one core)
+
+1,779,544 commands (875,930 add / 875,930 cancel / 27,684 modify), peak 42,768 live
+orders, add prices mostly between $82 and $250. 0 fills, 0 rejects, 17 mid-day
+checkpoints with 0 mismatches.
+
+| Metric | Value |
+|---|---|
+| Throughput (15 runs, after warmup) | 13.2 M cmds/s median, 11.1..15.6 |
+| add latency p50 / p99 / p99.9 | 82 / 393 / 515 ns |
+| cancel latency p50 / p99 / p99.9 | 56 / 382 / 576 ns |
+| modify latency p50 / p99 / p99.9 | 35 / 293 / 461 ns |
+
+Real order flow costs about 2.4x more per command than the synthetic `narrow`
+workload (31 M ops/s): order references are sparse, so lookups miss cache.
+
 ## Live demo
 
 An exchange-style terminal at `projects.vedantshukla.in/lobster/live`: a real engine behind a WebSocket, a simulator keeping the book moving, and visitors trading against it.
