@@ -365,6 +365,25 @@ checkpoints with 0 mismatches.
 Real order flow costs about 2.4x more per command than the synthetic `narrow`
 workload (31 M ops/s): order references are sparse, so lookups miss cache.
 
+### Pass 3: multi-symbol replay
+
+Replays the interleaved order flow of the busiest K symbols, one `OrderBook` per
+symbol, so books compete for cache the way they would on a real feed. The file is
+read twice (`zcat` is spawned by the tool): pass A picks the symbols and centres each
+one's price window, pass B translates to `(book, Command)` pairs. Only pass-B output
+is timed.
+
+```
+cargo run --release -p bench --bin itch_replay_all -- data/01302019.NASDAQ_ITCH50.gz 64 5 20000000
+```
+
+The ladder is indexed from zero, so each symbol's prices are rebased into a 2^15-tick
+window ($327) around the median of its first 1,024 adds; orders outside the window
+are dropped and counted. `max_cmds` caps the stream to bound memory (32 B per command)
+and the output says whether the day was truncated. Fills and rejects must be 0, every
+book must match the translator's side table at each 1M-command checkpoint and at the
+end, and cancelling everything must leave all books empty.
+
 ## Live demo
 
 An exchange-style terminal at `projects.vedantshukla.in/lobster/live`: a real engine behind a WebSocket, a simulator keeping the book moving, and visitors trading against it.
