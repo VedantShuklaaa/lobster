@@ -343,6 +343,12 @@ are floored to one-cent ticks (`price / 100`) and orders at or above 2^18 ticks 
 dropped. Fills and rejects must be 0 and the engine's final live order count and total
 quantity must match the translator's bookkeeping.
 
+The replay is also checked mid-day: every 100,000 commands the translator snapshots
+its side table (live orders, total quantity, best bid and ask) and the engine must
+match, since the book is empty at the end of the file. Throughput is reported after
+a discarded warmup run, with every run listed, and latencies are measured on a book
+whose memory is already faulted in.
+
 ## Live demo
 
 An exchange-style terminal at `projects.vedantshukla.in/lobster/live`: a real engine behind a WebSocket, a simulator keeping the book moving, and visitors trading against it.
